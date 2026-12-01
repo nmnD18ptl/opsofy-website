@@ -27,11 +27,19 @@ Last updated: 2026-12-01
 - Skip-to-content link, `<main id="main">`, focus-visible outline, WhatsApp button uses dark text for AA contrast
 - Nav config in `config/navigation.ts`
 
+### Step 3: Home page ✅
+- All 10 sections (`src/app/page.tsx`): Hero, Problems, Two service lines, "See an automation run", Industries, How we work, Why us, FAQ, Final CTA, Footer (layout)
+- Hero: animated sample-workflow illustration (`HeroWorkflow.tsx`), CSS-only (no JS, no LCP cost), static under `prefers-reduced-motion`, labelled "Sample workflow"
+- Content in typed files: `content/home.ts`, `content/services.ts`, `content/process.ts`, `content/industries/<slug>.ts` (one per industry, list in `content/industries/index.ts`), types in `content/types.ts`
+- Section components: `Hero`, `HeroWorkflow`, `IconCardGrid`, `ServiceLines`, `DemoShowcase` (static for now, labelled "Demo"), `IndustriesGrid` (+ "Don't see your industry?" card), `ProcessSteps`, `FaqList` (native `<details>` + FAQPage JSON-LD), `CtaBand`
+- UI: `Section` / `SectionHeading` / `DemoBadge`, icon registry (`NamedIcon`, content refers to icons by name), `inverse` button variant
+- Checked with Playwright screenshots at 390px and 1440px: no horizontal overflow, no JS errors (only 404 prefetches for pages built in step 5)
+- Fixed: header CTAs leaking onto mobile (caused 53px horizontal scroll)
+
 ## Next
-- Step 3: Home page: all 10 sections from CLAUDE.md §8
+- Step 4: Demo engine + 4 starter demos (replace static `DemoShowcase` on home)
 
 ## Upcoming
-4. Demo engine + 4 starter demos
 5. Content pages (services, industries, demos, how-we-work, about, contact, 404)
 6. Legal pages (templates, `TODO: legal review`)
 7. Quality: sitemap, robots, OG images, image/link check script, Playwright smoke tests, Lighthouse
@@ -50,10 +58,13 @@ Last updated: 2026-12-01
 - [ ] Contact form service choice (Formspree or Web3Forms) + endpoint
 - [ ] Analytics IDs (GA4 / Clarity), if wanted
 - [ ] Logo: `components/ui/Logo.tsx` is a placeholder mark + brand name; add a logo file and JSON-LD `logo` later
+- [ ] Review all home-page copy in `content/home.ts` (written from CLAUDE.md, no invented facts; "~3 years" POS experience is from CLAUDE.md §1)
+- [ ] Pricing/starting prices for FAQ once packages are final
 - [ ] Brand colours/fonts are placeholders chosen for a trustworthy B2B look; confirm or replace
 
 ## Notes
 - Header/footer link to pages that don't exist yet (services, industries, legal, ...); they 404 until steps 5-6.
 - Cookie banner + analytics logic is build/lint verified but not yet browser-tested with real IDs (covered by Playwright in step 7).
+- Playwright Chromium is installed locally (`npx playwright install chromium`), used for screenshots now and smoke tests in step 7.
 - `AGENTS.md` is generated and re-added by `next dev` (Next.js agent rules); it is committed on purpose.
 - `next.config.ts` from the template enables `cacheComponents` and `partialPrefetching` (Next 16 defaults); kept as-is.

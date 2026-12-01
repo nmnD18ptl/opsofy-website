@@ -51,8 +51,10 @@ export function HeaderNav() {
       </nav>
 
       <div className="flex items-center gap-2">
-        <WhatsAppButton size="sm" label="WhatsApp" className="hidden sm:inline-flex" />
-        <BookCallButton size="sm" label="Book a call" className="hidden sm:inline-flex" />
+        <div className="hidden items-center gap-2 sm:flex">
+          <WhatsAppButton size="sm" label="WhatsApp" />
+          <BookCallButton size="sm" label="Book a call" />
+        </div>
         <button
           type="button"
           onClick={() => setOpen(!open)}

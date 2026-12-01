@@ -65,3 +65,47 @@ body {
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-brand-600;
 }
+
+/*
+ * Hero workflow illustration (CSS-only, no JS).
+ * Nodes light up in sequence; connectors show data flowing.
+ * With reduced motion: no animation, all steps shown as complete.
+ */
+@keyframes wf-node {
+  0%, 6% { border-color: var(--color-line); box-shadow: 0 1px 2px rgb(15 23 42 / 0.05); }
+  12%, 62% { border-color: var(--color-accent-500); box-shadow: 0 0 0 4px rgb(6 196 176 / 0.15); }
+  72%, 100% { border-color: var(--color-line); box-shadow: 0 1px 2px rgb(15 23 42 / 0.05); }
+}
+
+@keyframes wf-check {
+  0%, 8% { opacity: 0; transform: scale(0.6); }
+  14%, 62% { opacity: 1; transform: scale(1); }
+  72%, 100% { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes wf-flow {
+  from { background-position: 0 0; }
+  to { background-position: 0 12px; }
+}
+
+.wf-node {
+  animation: wf-node 8s ease-in-out infinite both;
+}
+
+.wf-check {
+  animation: wf-check 8s ease-in-out infinite both;
+}
+
+.wf-flow {
+  background-image: repeating-linear-gradient(to bottom, var(--color-accent-500) 0 6px, transparent 6px 12px);
+  background-size: 100% 12px;
+  animation: wf-flow 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-node,
+  .wf-check,
+  .wf-flow {
+    animation: none;
+  }
+}

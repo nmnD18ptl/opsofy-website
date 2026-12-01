@@ -2,14 +2,15 @@ import Link from "next/link";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { isExternal } from "@/lib/links";
 
-type Variant = "primary" | "secondary" | "whatsapp" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "whatsapp" | "ghost" | "inverse";
 type Size = "sm" | "md" | "lg";
 
-const variants: Record<Variant, string> = {
+const variants: Record<ButtonVariant, string> = {
   primary: "bg-brand-600 text-white shadow-sm hover:bg-brand-700",
   secondary: "border border-line bg-white text-ink shadow-sm hover:border-brand-300 hover:bg-brand-50",
   whatsapp: "bg-whatsapp text-ink shadow-sm hover:bg-whatsapp-hover",
   ghost: "text-ink hover:bg-surface",
+  inverse: "bg-white text-brand-700 shadow-sm hover:bg-brand-50",
 };
 
 const sizes: Record<Size, string> = {
@@ -20,7 +21,7 @@ const sizes: Record<Size, string> = {
 
 type Props = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
   href: string;
-  variant?: Variant;
+  variant?: ButtonVariant;
   size?: Size;
   children: ReactNode;
 };
