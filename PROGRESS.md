@@ -6,7 +6,7 @@ Last updated: 2026-12-01
 
 ### Step 1: Setup ✅
 - Next.js 16.4.6 (App Router, Turbopack) + React 19.3 + TypeScript (strict) + Tailwind CSS v4 + ESLint 9, `src/` directory
-- Approved deps installed: `framer-motion`, `@xyflow/react`, `@playwright/test` (dev; browsers not downloaded yet, that happens in step 7)
+- Approved deps installed: `framer-motion`, `@playwright/test` (`@xyflow/react` was installed, then removed as unused) (dev; browsers not downloaded yet, that happens in step 7)
 - `src/config/site.ts`: all brand/contact/legal values, unknown ones left as `TODO`; `isTodo()` helper
 - `.env.example`: contact form endpoint, analytics IDs, future API base URL
 - Brand tokens in `src/app/globals.css` (`@theme`): `brand-*` (blue), `accent-*` (teal), `whatsapp`, `ink`, `muted`, `surface`, `line`; fonts Inter (`font-sans`) + Plus Jakarta Sans (`font-display`) via `next/font` (self-hosted)
@@ -124,10 +124,9 @@ Last updated: 2026-12-01
 - [ ] Brand colours/fonts are placeholders chosen for a trustworthy B2B look; confirm or replace
 
 ## Notes
-- `@xyflow/react` is installed but unused (demos use custom SVG); can be uninstalled.
 - Cookie banner + analytics logic is build/lint verified but not yet browser-tested with real IDs (covered by Playwright in step 7).
 - Playwright Chromium is installed locally (`npx playwright install chromium`), used for screenshots now and smoke tests in step 7.
-- Demo diagrams use custom SVG instead of React Flow (`@xyflow/react`): lighter bundle for scripted, non-editable demos. `@xyflow/react` is installed but unused.
+- Demo diagrams use custom SVG instead of React Flow (`@xyflow/react`): lighter bundle for scripted, non-editable demos. `@xyflow/react` has since been removed.
 - The player is code-split with a plain dynamic `import()` + state rather than `next/dynamic`, so the static view can stay on screen until the player is ready (next/dynamic's loading fallback can't receive props).
 - `AGENTS.md` is generated and re-added by `next dev` (Next.js agent rules); it is committed on purpose.
 - `next.config.ts` from the template enables `cacheComponents` and `partialPrefetching` (Next 16 defaults); kept as-is.

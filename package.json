@@ -14,7 +14,6 @@
     "verify": "npm run lint && npm run typecheck && npm run build && npm run check:site && npm run test:e2e"
   },
   "dependencies": {
-    "@xyflow/react": "^13.0.3",
     "framer-motion": "^14.14.0",
     "next": "16.4.6",
     "react": "19.3.0",
