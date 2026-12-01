@@ -18,14 +18,17 @@ export function HeroWorkflow({ steps }: { steps: WorkflowStep[] }) {
         {steps.map((step, index) => (
           <Fragment key={step.title}>
             {index > 0 && (
-              <li aria-hidden="true" className="ml-[1.6rem] h-5 w-0.5 rounded-full">
-                <span className="wf-flow block h-full w-full rounded-full bg-accent-200" />
+              <li aria-hidden="true" className="ml-[1.6rem] h-5 w-0.5 overflow-hidden rounded-full bg-accent-200">
+                <span className="wf-flow block h-[calc(100%+12px)] w-full" />
               </li>
             )}
-            <li
-              className="wf-node flex items-center gap-3 rounded-xl border border-line bg-white p-3"
-              style={{ animationDelay: `${index * STEP_DELAY_S}s` }}
-            >
+            <li className="relative flex items-center gap-3 rounded-xl border border-line bg-white p-3 shadow-sm">
+              {/* Highlight ring: only its opacity animates (compositor-friendly) */}
+              <span
+                aria-hidden="true"
+                className="wf-ring pointer-events-none absolute -inset-px rounded-xl border-2 border-accent-500 shadow-[0_0_0_4px_rgb(6_196_176/0.15)]"
+                style={{ animationDelay: `${index * STEP_DELAY_S}s` }}
+              />
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
                 <NamedIcon name={step.icon} />
               </span>

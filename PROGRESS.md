@@ -70,11 +70,32 @@ Last updated: 2026-12-01
 - `LegalPage` layout: sticky table of contents, anchor sections, inline `[label](href)` links
 - Verified with Playwright: all pages 200, no 4xx resources left anywhere, no overflow at 360px
 
-## Next
-- Step 7: Quality: sitemap.xml, robots.txt, OG images, image/link check script, Playwright smoke tests, Lighthouse
+### Step 7: Quality ✅ (Lighthouse performance target NOT yet confirmed, see below)
+- `sitemap.xml` + `robots.txt` (`app/sitemap.ts`, `app/robots.ts`) built from `lib/routes.ts` (static routes + all industries + demos)
+- Open Graph images (1200×630) for every page: `opengraph-image.tsx` per route via `lib/og.tsx`; Next also emits matching `twitter:image`
+- `src/proxy.ts`: unknown `/industries/*` and `/demos/*` slugs return a real HTTP 404 (with Cache Components, `notFound()` after the shell would be a soft 404 with status 200)
+- `npm run check:site` (`scripts/check-site.mjs`): static check that every `/images/...` reference exists; crawls sitemap pages and checks every internal link, image, og/twitter image, script and stylesheet returns 200; robots.txt; unknown page → 404 (verified it catches a missing image)
+- `npm run test:e2e` (Playwright, desktop + mobile, 18 tests): all sitemap pages (200, one H1, title, description, canonical, og:image, footer "Operated by …" + legal links, no overflow, no console/network errors), 404s, CTAs, JSON-LD (no TODO leaked), mobile menu, demo player, reduced motion, contact form, cookie banner, skip link
+- `npm run lighthouse` (`scripts/lighthouse.mjs`, Lighthouse via npx, not a dependency): 6 key pages, mobile, fails below targets; CPU throttling calibrated to the machine (`LH_CPU_MULTIPLIER` to override)
+- Performance fixes found via Lighthouse: hero animations now compositor-only (opacity/transform) instead of repainting box-shadow/border/background (home TBT dropped from about 6.5 s to about 1.5 s on this machine); contact details no longer use an invalid `<dl>` (accessibility 93 → 100)
+- `npm run verify` runs lint + typecheck + build + check:site + test:e2e
 
-## Upcoming
-7. Quality: sitemap, robots, OG images, image/link check script, Playwright smoke tests, Lighthouse
+#### Lighthouse status (local, this laptop, CPU calibrated to 1.8x)
+| Page | Perf | A11y | Best pr. | SEO |
+| --- | --- | --- | --- | --- |
+| / | 68–70 | 96 | 100 | 100 |
+| /services/automation | 76 | 100 | 100 | 100 |
+| /industries/hospitality | 70 | 100 | 100 | 100 |
+| /demos/whatsapp-ordering | 67 | 98 | 100 | 100 |
+| /contact | 76 | 100 | 100 | 100 |
+| /privacy-policy | 66 | 100 | 100 | 100 |
+- Accessibility, Best Practices and SEO meet targets. **Performance (≥ 95) is not confirmed.**
+- This machine benchmarks at about 620–690 (low-end) while other apps are running, results vary a lot between runs, and one run hung. Most blocking time is "Unattributable"/"Other" and the ~70 KB framework chunk. CLS is 0 everywhere.
+- Next: measure the deployed site with PageSpeed Insights (or run `LH_CPU_MULTIPLIER=4 npm run lighthouse` on a fast machine / CI). If it's still below 95 there, likely levers: fewer font files (one family, or `display: optional`), and trimming client JS on pages that don't need it.
+
+## Next
+- v1 build steps are complete. Remaining: fill real content/config TODOs, legal review, deploy (Vercel), confirm Lighthouse on the deployed site.
+
 
 ## Open TODOs: real content needed (do not invent)
 - [ ] **Legal review by a lawyer** of privacy policy, terms and data deletion, then set `reviewed: true` and `lastUpdated` in each `content/legal/*.ts`
@@ -103,6 +124,7 @@ Last updated: 2026-12-01
 - [ ] Brand colours/fonts are placeholders chosen for a trustworthy B2B look; confirm or replace
 
 ## Notes
+- `@xyflow/react` is installed but unused (demos use custom SVG); can be uninstalled.
 - Cookie banner + analytics logic is build/lint verified but not yet browser-tested with real IDs (covered by Playwright in step 7).
 - Playwright Chromium is installed locally (`npx playwright install chromium`), used for screenshots now and smoke tests in step 7.
 - Demo diagrams use custom SVG instead of React Flow (`@xyflow/react`): lighter bundle for scripted, non-editable demos. `@xyflow/react` is installed but unused.

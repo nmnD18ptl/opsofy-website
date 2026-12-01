@@ -15,7 +15,16 @@ npm run dev        # local dev server at http://localhost:3000
 npm run build      # production build (static generation)
 npm run lint       # ESLint
 npm run typecheck  # TypeScript, no emit
+
+# Quality checks (need a production build: `npm run build` first)
+npm run check:site # every sitemap page 200 + every link / image / og:image 200 + /images refs exist
+npm run test:e2e   # Playwright smoke tests (desktop + mobile); first time: npx playwright install chromium
+npm run lighthouse # Lighthouse (mobile) on key pages, CPU throttling calibrated to the machine
+npm run verify     # lint + typecheck + build + check:site + test:e2e
 ```
+
+Lighthouse on a slow or busy laptop is noisy. Treat PageSpeed Insights on the deployed site
+as the reference, or run `LH_CPU_MULTIPLIER=4 npm run lighthouse` on a fast machine / CI runner.
 
 ## Configuration
 

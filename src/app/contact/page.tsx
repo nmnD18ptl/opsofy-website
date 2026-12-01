@@ -25,8 +25,8 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
     <div className="flex gap-4">
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">{icon}</span>
       <div>
-        <dt className="text-sm font-medium text-muted">{label}</dt>
-        <dd className="mt-0.5 text-ink">{children}</dd>
+        <p className="text-sm font-medium text-muted">{label}</p>
+        <div className="mt-0.5 text-ink">{children}</div>
       </div>
     </div>
   );
@@ -56,7 +56,7 @@ export default function ContactPage() {
               <WhatsAppButton size="lg" className="w-full" />
             </div>
 
-            <dl className="mt-8 space-y-5 rounded-2xl border border-line bg-surface p-6">
+            <div className="mt-8 space-y-5 rounded-2xl border border-line bg-surface p-6">
               <Row icon={<MailIcon />} label="Email">
                 {mail ? (
                   <a href={mail} className="font-medium text-brand-700 hover:underline">
@@ -78,7 +78,7 @@ export default function ContactPage() {
               <Row icon={<MapPinIcon />} label="Registered address">
                 {isTodo(site.address) ? <Todo label="registered address" /> : <address className="whitespace-pre-line not-italic">{site.address}</address>}
               </Row>
-            </dl>
+            </div>
             <p className="mt-4 text-sm text-muted">
               {site.brandName} is operated by {site.legalEntity}.{!isTodo(site.gstin) && ` GSTIN: ${site.gstin}.`}
             </p>
