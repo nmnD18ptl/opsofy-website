@@ -6,12 +6,34 @@ export type IconCard = {
   description: string;
 };
 
+export type ServiceSlug = "automation" | "digital-solutions";
+
 export type ServiceLine = {
-  slug: "automation" | "digital-solutions";
+  slug: ServiceSlug;
   icon: IconName;
   name: string;
   summary: string;
   items: string[];
+};
+
+export type TitledText = { title: string; description: string };
+
+/** Full content for /services/[slug]. */
+export type ServicePage = {
+  slug: ServiceSlug;
+  metaTitle: string;
+  metaDescription: string;
+  headline: string;
+  intro: string;
+  offerings: IconCard[];
+  /** Automation: before → after examples. */
+  beforeAfter?: { before: string; after: string }[];
+  /** Plain list section, e.g. "What we connect" or "Every project includes". */
+  list: { heading: string; intro?: string; items: string[] };
+  /** Optional short paragraph, e.g. technology used. */
+  note?: { heading: string; text: string };
+  relatedDemos: string[];
+  faqs: Faq[];
 };
 
 /**
@@ -28,12 +50,29 @@ export type Industry = {
   summary: string;
   /** 2–3 short examples of what we'd automate or build. */
   examples: string[];
+  /* ---- Industry page ---- */
+  headline: string;
+  intro: string;
+  painPoints: IconCard[];
+  automations: TitledText[];
+  builds: TitledText[];
+  /** Optional scope / compliance note shown on the page. */
+  note?: string;
 };
 
 export type ProcessStep = {
   icon: IconName;
   title: string;
   description: string;
+  /** /how-we-work page detail. */
+  details: string[];
+  youGet: string;
+};
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  bio: string;
 };
 
 export type Faq = {

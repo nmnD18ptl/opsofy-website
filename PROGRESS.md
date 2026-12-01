@@ -47,11 +47,23 @@ Last updated: 2026-12-01
 - Home "See an automation run" now uses the live WhatsApp-ordering demo
 - Verified with Playwright: plays through to Replay, step navigation on all 4 demos, no overflow at 360px / 1280px, reduced motion shows static view, no JS errors
 
+### Step 5: Content pages ✅
+- `/services`, `/services/automation`, `/services/digital-solutions` (shared `ServiceDetail`: offerings, before → after, what we connect / every project includes, related demos, FAQ + FAQPage JSON-LD)
+- `/industries` + `/industries/[slug]` (5 pages via `generateStaticParams`, all content from `content/industries/<slug>.ts`: challenges, what we automate, what we build, scope note, related demo)
+- `/demos` gallery (cards with static mini diagrams) + `/demos/[slug]` (live player, related industries, more demos)
+- `/how-we-work` (5 detailed steps with "You get", principles, process FAQ)
+- `/about` (facts from CLAUDE.md only; team section hidden until real team data is added)
+- `/contact`: form (name, email, company, phone, interest, message, consent, honeypot) → `lib/api/contact.ts` → `NEXT_PUBLIC_CONTACT_FORM_ENDPOINT` (Formspree or Web3Forms); shows a clear message if not configured; direct CTAs + contact details from config
+- `not-found.tsx` (noindex, links to main pages); unknown industry/demo slugs return 404 (`notFound()`; `dynamicParams` isn't available with Cache Components)
+- `lib/api/client.ts` (`postJson` with timeout): single place for network calls, ready for the v2 Spring Boot API
+- Shared: `PageHeader`, `Breadcrumbs` (+ BreadcrumbList JSON-LD), `TitledList` / `CheckList`, `DemoCards`
+- Footer gets an Industries column generated from content
+- Verified with Playwright: all 18 pages 200, unknown slugs 404, one H1 + unique title per page, no overflow at 360px / 1440px, no JS errors; form shows "not connected" message without an endpoint
+
 ## Next
-- Step 5: Content pages (services, industries, demos gallery + `/demos/[slug]`, how-we-work, about, contact, 404)
+- Step 6: Legal pages: privacy policy, terms, data deletion (templates, `TODO: legal review`)
 
 ## Upcoming
-6. Legal pages (templates, `TODO: legal review`)
 7. Quality: sitemap, robots, OG images, image/link check script, Playwright smoke tests, Lighthouse
 
 ## Open TODOs: real content needed (do not invent)
@@ -68,6 +80,9 @@ Last updated: 2026-12-01
 - [ ] Contact form service choice (Formspree or Web3Forms) + endpoint
 - [ ] Analytics IDs (GA4 / Clarity), if wanted
 - [ ] Logo: `components/ui/Logo.tsx` is a placeholder mark + brand name; add a logo file and JSON-LD `logo` later
+- [ ] Team: add real founders to `content/about.ts` (`team`), then the About page shows the team section
+- [ ] Contact page: response-time promise (`content/contact.ts`), once agreed
+- [ ] Review industry and service page copy (`content/industries/*.ts`, `content/services.ts`)
 - [ ] Review all home-page copy in `content/home.ts` (written from CLAUDE.md, no invented facts; "~3 years" POS experience is from CLAUDE.md §1)
 - [ ] Review demo sample data in `content/demos/*.ts` (menu items, ₹ amounts, product names are illustrative only)
 - [ ] v1.1: real demo videos/screenshots once available
@@ -75,7 +90,7 @@ Last updated: 2026-12-01
 - [ ] Brand colours/fonts are placeholders chosen for a trustworthy B2B look; confirm or replace
 
 ## Notes
-- Header/footer link to pages that don't exist yet (services, industries, legal, ...); they 404 until steps 5-6.
+- Footer legal links (privacy policy, terms, data deletion) 404 until step 6.
 - Cookie banner + analytics logic is build/lint verified but not yet browser-tested with real IDs (covered by Playwright in step 7).
 - Playwright Chromium is installed locally (`npx playwright install chromium`), used for screenshots now and smoke tests in step 7.
 - Demo diagrams use custom SVG instead of React Flow (`@xyflow/react`): lighter bundle for scripted, non-editable demos. `@xyflow/react` is installed but unused.

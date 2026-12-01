@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { analyticsEnabled } from "@/config/env";
-import { footerNav, legalNav } from "@/config/navigation";
+import { footerNav, legalNav, type NavItem } from "@/config/navigation";
 import { isTodo, site } from "@/config/site";
+import { industries } from "@/content/industries";
 import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 import { Container } from "@/components/ui/Container";
 import { PrimaryCtas } from "@/components/ui/CtaButtons";
@@ -33,6 +34,15 @@ const socialLinks = [
   { label: "Facebook", href: site.social.facebook },
 ].filter((link) => !isTodo(link.href));
 
+/** Industries column is generated from content, so adding an industry updates the footer too. */
+const navGroups: { title: string; items: NavItem[] }[] = [
+  ...footerNav,
+  {
+    title: "Industries",
+    items: industries.map((industry) => ({ label: industry.name, href: `/industries/${industry.slug}` })),
+  },
+];
+
 export function Footer() {
   const mail = mailtoHref();
   const tel = telHref();
@@ -40,13 +50,13 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-surface text-sm text-muted">
       <Container className="grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-3">
           <Logo />
           <p className="mt-4 max-w-sm leading-relaxed">{defaultDescription}</p>
           <PrimaryCtas size="md" className="mt-6" />
         </div>
 
-        {footerNav.map((group) => (
+        {navGroups.map((group) => (
           <nav key={group.title} aria-label={group.title} className="lg:col-span-2">
             <h2 className="font-semibold text-ink">{group.title}</h2>
             <ul className="mt-4 space-y-3">
@@ -61,7 +71,7 @@ export function Footer() {
           </nav>
         ))}
 
-        <address className="not-italic lg:col-span-4">
+        <address className="not-italic lg:col-span-3">
           <h2 className="font-semibold text-ink">Contact</h2>
           <ul className="mt-4 space-y-3">
             <ContactRow icon={<MailIcon />}>

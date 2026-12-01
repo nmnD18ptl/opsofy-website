@@ -16,7 +16,6 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "All services", href: "/services" },
       { label: "Process automation", href: "/services/automation" },
       { label: "Digital solutions", href: "/services/digital-solutions" },
-      { label: "Industries", href: "/industries" },
     ],
   },
   {
