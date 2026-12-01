@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
 import { isTodo, site } from "@/config/site";
 
-/** Absolute site URL. Falls back to localhost while `site.domain` is TODO. */
-export const siteUrl = isTodo(site.domain)
-  ? "http://localhost:3000"
-  : site.domain.replace(/\/$/, "");
+/**
+ * Absolute site URL, used for canonical links, sitemap, robots and Open Graph URLs.
+ * 1. `site.domain` once it's set (the real custom domain always wins)
+ * 2. NEXT_PUBLIC_SITE_URL, if set
+ * 3. On Vercel: the project's production URL (system env var available at build time)
+ * 4. Local fallback: http://localhost:3000
+ */
+function resolveSiteUrl(): string {
+  if (!isTodo(site.domain)) return site.domain;
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+
+export const siteUrl = resolveSiteUrl().replace(/\/$/, "");
 
 export const defaultDescription =
   "We automate the repetitive work in your business and build the software you're missing, so your team spends time on customers, not copy-paste.";
