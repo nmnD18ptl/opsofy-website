@@ -33,9 +33,9 @@
   --color-accent-900: #0e534e;
   --color-accent-950: #003330;
 
-  /* WhatsApp CTA */
+  /* WhatsApp CTA (use with text-ink: 8.9:1 contrast; white text would fail AA) */
   --color-whatsapp: #25d366;
-  --color-whatsapp-dark: #128c7e;
+  --color-whatsapp-hover: #1fb855;
 
   /* Semantic neutrals */
   --color-ink: #0f172a; /* headings & body text */

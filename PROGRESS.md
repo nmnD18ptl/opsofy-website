@@ -14,11 +14,23 @@ Last updated: 2026-12-01
 - Placeholder home page; default Next.js assets removed
 - `.nvmrc` (22.18.0), `engines.node >= 20.9`, `npm run typecheck`
 
+### Step 2: Layout ✅
+- Header (`components/layout/Header.tsx` + client `HeaderNav.tsx`): sticky, active-link highlighting (`aria-current`), mobile menu (closes on navigation / Escape), WhatsApp + Book-a-call buttons
+- Footer: description, CTAs, nav groups, contact (email/phone/address from config), "© year Brand. Operated by Technofy Industries", optional GSTIN, legal links, "Cookie settings"
+  - Missing config values render as a visible yellow `TODO: …` badge (must be filled before launch / Meta verification)
+- CTAs (`components/ui/CtaButtons.tsx`): `BookCallButton`, `WhatsAppButton`, `PrimaryCtas`; floating WhatsApp button on every page
+  - Until `bookingUrl` / `whatsappNumber` are set, both fall back to `/contact`
+- Cookie consent (`lib/consent.ts`, `CookieConsent.tsx`): equal Accept/Reject, stored in localStorage, re-openable from footer; banner only shows if a GA4 or Clarity ID is configured (no optional cookies otherwise)
+- Analytics (`Analytics.tsx`): GA4 + Clarity via `next/script`, loaded only after consent; IDs validated from env (`config/env.ts`)
+- SEO (`lib/seo.ts`): `pageMetadata({ title, description, path })` → title, description, canonical, Open Graph, Twitter; `metadataBase` from `site.domain` (localhost fallback while TODO)
+- JSON-LD (`lib/jsonld.ts`, `components/seo/JsonLd.tsx`): site-wide `Organization` + `ProfessionalService` graph; TODO values are omitted, never published
+- Skip-to-content link, `<main id="main">`, focus-visible outline, WhatsApp button uses dark text for AA contrast
+- Nav config in `config/navigation.ts`
+
 ## Next
-- Step 2: Layout: header, footer ("Operated by Technofy Industries" + contact from config), WhatsApp + Book-a-call CTAs, cookie consent banner, SEO metadata + JSON-LD helpers
+- Step 3: Home page: all 10 sections from CLAUDE.md §8
 
 ## Upcoming
-3. Home page (10 sections)
 4. Demo engine + 4 starter demos
 5. Content pages (services, industries, demos, how-we-work, about, contact, 404)
 6. Legal pages (templates, `TODO: legal review`)
@@ -37,8 +49,11 @@ Last updated: 2026-12-01
 - [ ] Social links: LinkedIn, Instagram, Facebook
 - [ ] Contact form service choice (Formspree or Web3Forms) + endpoint
 - [ ] Analytics IDs (GA4 / Clarity), if wanted
+- [ ] Logo: `components/ui/Logo.tsx` is a placeholder mark + brand name; add a logo file and JSON-LD `logo` later
 - [ ] Brand colours/fonts are placeholders chosen for a trustworthy B2B look; confirm or replace
 
 ## Notes
+- Header/footer link to pages that don't exist yet (services, industries, legal, ...); they 404 until steps 5-6.
+- Cookie banner + analytics logic is build/lint verified but not yet browser-tested with real IDs (covered by Playwright in step 7).
 - `AGENTS.md` is generated and re-added by `next dev` (Next.js agent rules); it is committed on purpose.
 - `next.config.ts` from the template enables `cacheComponents` and `partialPrefetching` (Next 16 defaults); kept as-is.
