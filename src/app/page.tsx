@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import {
   demoIntro,
-  demoSteps,
   faqs,
   finalCta,
   industriesIntro,
@@ -10,16 +9,19 @@ import {
   servicesIntro,
   whyUs,
 } from "@/content/home";
+import { whatsappOrdering } from "@/content/demos";
 import { industries } from "@/content/industries";
 import { processSteps } from "@/content/process";
+import Link from "next/link";
+import { Demo } from "@/components/demos/Demo";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { DemoShowcase } from "@/components/sections/DemoShowcase";
 import { FaqList } from "@/components/sections/FaqList";
 import { Hero } from "@/components/sections/Hero";
 import { IconCardGrid } from "@/components/sections/IconCardGrid";
 import { IndustriesGrid } from "@/components/sections/IndustriesGrid";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { ServiceLines } from "@/components/sections/ServiceLines";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { defaultDescription, pageMetadata } from "@/lib/seo";
 
@@ -46,7 +48,14 @@ export default function Home() {
       {/* 4. See an automation run */}
       <Section id="demo" tone="surface">
         <SectionHeading id="demo" eyebrow="How it works" title={demoIntro.heading} intro={demoIntro.intro} />
-        <DemoShowcase steps={demoSteps} />
+        <div className="mt-12">
+          <Demo demo={whatsappOrdering} />
+        </div>
+        <p className="mt-8 text-center">
+          <Link href="/demos" className="inline-flex items-center gap-2 rounded font-semibold text-brand-700 hover:underline">
+            See all demos <ArrowRightIcon width={18} height={18} />
+          </Link>
+        </p>
       </Section>
 
       {/* 5. Industries */}

@@ -36,11 +36,21 @@ Last updated: 2026-12-01
 - Checked with Playwright screenshots at 390px and 1440px: no horizontal overflow, no JS errors (only 404 prefetches for pages built in step 5)
 - Fixed: header CTAs leaking onto mobile (caused 53px horizontal scroll)
 
+### Step 4: Demo engine + 4 starter demos ✅
+- Data model (`content/types.ts`): `Demo` = grid of nodes (apps) + edges (data flow) + scripted steps (title, caption, active nodes/edges, optional sample payload)
+- 4 demos in `content/demos/`: `whatsapp-ordering`, `low-stock-reorder`, `appointment-reminders`, `lead-to-crm` (all labelled "Demo · sample data"); `validateDemo()` fails the build if a demo references unknown nodes/edges or overlaps nodes
+- Engine (`components/demos/`):
+  - `DemoDiagram`: custom SVG edges (with direction arrows) + HTML node tiles; idle / active / done states; no animation library
+  - `DemoStatic`: diagram + full numbered step list; server-rendered, also the reduced-motion view
+  - `DemoPlayer`: Play / Pause / Resume / Replay, previous / next, clickable step bar, `aria-live` captions, moving data packets (framer-motion `LazyMotion` + `m`)
+  - `Demo`: what pages use. Renders static first; when within 600px of the viewport it dynamically imports the player chunk and swaps it in (no loading flash); never loads the player for `prefers-reduced-motion`
+- Home "See an automation run" now uses the live WhatsApp-ordering demo
+- Verified with Playwright: plays through to Replay, step navigation on all 4 demos, no overflow at 360px / 1280px, reduced motion shows static view, no JS errors
+
 ## Next
-- Step 4: Demo engine + 4 starter demos (replace static `DemoShowcase` on home)
+- Step 5: Content pages (services, industries, demos gallery + `/demos/[slug]`, how-we-work, about, contact, 404)
 
 ## Upcoming
-5. Content pages (services, industries, demos, how-we-work, about, contact, 404)
 6. Legal pages (templates, `TODO: legal review`)
 7. Quality: sitemap, robots, OG images, image/link check script, Playwright smoke tests, Lighthouse
 
@@ -59,6 +69,8 @@ Last updated: 2026-12-01
 - [ ] Analytics IDs (GA4 / Clarity), if wanted
 - [ ] Logo: `components/ui/Logo.tsx` is a placeholder mark + brand name; add a logo file and JSON-LD `logo` later
 - [ ] Review all home-page copy in `content/home.ts` (written from CLAUDE.md, no invented facts; "~3 years" POS experience is from CLAUDE.md §1)
+- [ ] Review demo sample data in `content/demos/*.ts` (menu items, ₹ amounts, product names are illustrative only)
+- [ ] v1.1: real demo videos/screenshots once available
 - [ ] Pricing/starting prices for FAQ once packages are final
 - [ ] Brand colours/fonts are placeholders chosen for a trustworthy B2B look; confirm or replace
 
@@ -66,5 +78,7 @@ Last updated: 2026-12-01
 - Header/footer link to pages that don't exist yet (services, industries, legal, ...); they 404 until steps 5-6.
 - Cookie banner + analytics logic is build/lint verified but not yet browser-tested with real IDs (covered by Playwright in step 7).
 - Playwright Chromium is installed locally (`npx playwright install chromium`), used for screenshots now and smoke tests in step 7.
+- Demo diagrams use custom SVG instead of React Flow (`@xyflow/react`): lighter bundle for scripted, non-editable demos. `@xyflow/react` is installed but unused.
+- The player is code-split with a plain dynamic `import()` + state rather than `next/dynamic`, so the static view can stay on screen until the player is ready (next/dynamic's loading fallback can't receive props).
 - `AGENTS.md` is generated and re-added by `next dev` (Next.js agent rules); it is committed on purpose.
 - `next.config.ts` from the template enables `cacheComponents` and `partialPrefetching` (Next 16 defaults); kept as-is.

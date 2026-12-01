@@ -47,3 +47,45 @@ export type WorkflowStep = {
   title: string;
   detail: string;
 };
+
+/* ---------- Interactive demos (CLAUDE.md §9) ---------- */
+
+export type DemoNode = {
+  id: string;
+  icon: IconName;
+  label: string;
+  /** Grid position: col 0..cols-1, row 0..rows-1. */
+  col: number;
+  row: number;
+  /** Highlight the automation "brain" node. */
+  kind?: "app" | "automation";
+};
+
+export type DemoEdge = {
+  id: string;
+  from: string;
+  to: string;
+};
+
+export type DemoStep = {
+  title: string;
+  caption: string;
+  /** Nodes / edges that light up during this step. */
+  nodes: string[];
+  edges: string[];
+  /** Optional sample data shown for this step (message, invoice, ...). Clearly sample data. */
+  payload?: { label: string; lines: string[] };
+};
+
+export type Demo = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** Related industry slugs (content/industries). */
+  industries: string[];
+  cols: number;
+  rows: number;
+  nodes: DemoNode[];
+  edges: DemoEdge[];
+  steps: DemoStep[];
+};

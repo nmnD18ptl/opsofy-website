@@ -62,6 +62,16 @@ export const MapPinIcon = make(
 export const ArrowRightIcon = make(<path d="M5 12h14M13 6l6 6-6 6" />);
 export const CheckIcon = make(<path d="m5 12.5 4.5 4.5L19 7.5" />);
 export const ChevronDownIcon = make(<path d="m6 9 6 6 6-6" />);
+export const ChevronLeftIcon = make(<path d="m15 6-6 6 6 6" />);
+export const ChevronRightIcon = make(<path d="m9 6 6 6-6 6" />);
+export const PlayIcon = make(<path d="M7 4.5v15l12-7.5Z" fill="currentColor" />);
+export const PauseIcon = make(<path d="M8 5v14M16 5v14" strokeWidth={3} />);
+export const ReplayIcon = make(
+  <>
+    <path d="M3.5 12a8.5 8.5 0 1 0 2.5-6" />
+    <path d="M3.5 3.5V8H8" />
+  </>,
+);
 
 /* Problems */
 export const KeyboardIcon = make(
@@ -209,6 +219,26 @@ export const BellIcon = make(
   </>,
 );
 
+export const GlobeIcon = make(
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+  </>,
+);
+export const UsersIcon = make(
+  <>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.7a3.5 3.5 0 0 1 0 6.6M18.5 14.5a6.5 6.5 0 0 1 3 5.5" />
+  </>,
+);
+export const TruckIcon = make(
+  <>
+    <path d="M2.5 6h11v10h-11ZM13.5 9.5h4l3 3.5V16h-7" />
+    <circle cx="6.5" cy="17.5" r="1.8" />
+    <circle cx="17" cy="17.5" r="1.8" />
+  </>,
+);
+
 /** Icons that content files can reference by name. */
 export const icons = {
   chat: ChatIcon,
@@ -238,6 +268,9 @@ export const icons = {
   fileText: FileTextIcon,
   box: BoxIcon,
   bell: BellIcon,
+  globe: GlobeIcon,
+  users: UsersIcon,
+  truck: TruckIcon,
 } as const;
 
 export type IconName = keyof typeof icons;

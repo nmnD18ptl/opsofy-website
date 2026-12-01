@@ -54,14 +54,6 @@ export const demoIntro = {
   intro: "A WhatsApp order goes in. The invoice, stock update and owner alert happen on their own.",
 };
 
-/** Steps for the home-page demo. Replaced by the interactive demo player in step 4. */
-export const demoSteps: WorkflowStep[] = [
-  { icon: "chat", app: "WhatsApp", title: "Customer sends an order", detail: "The message is read and the items and quantities are picked out." },
-  { icon: "fileText", app: "Billing", title: "Invoice is created", detail: "An invoice is generated and sent back to the customer on WhatsApp." },
-  { icon: "box", app: "Inventory", title: "Stock is updated", detail: "Sold items are deducted from inventory, with no retyping." },
-  { icon: "bell", app: "Owner", title: "Owner is alerted", detail: "If an item runs low, the owner gets a message with a draft purchase order." },
-];
-
 export const industriesIntro = {
   heading: "Industries we serve",
   intro: "We work with businesses where orders, bookings, stock and paperwork take up too much of the day.",
