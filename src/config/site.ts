@@ -7,13 +7,13 @@
  *   Use `isTodo()` to hide UI that depends on a missing value.
  */
 export const site = {
-  brandName: "Opsofy", // swap here only (final name pending trademark check)
+  brandName: "Technofy Automations", // swap here only (final name pending trademark check)
   tagline: "TODO",
   legalEntity: "Technofy Industries",
   domain: "https://TODO", // e.g. https://opsofy.com (no trailing slash)
-  email: "TODO",
-  phone: "TODO", // must match GST certificate
-  whatsappNumber: "TODO", // international format, digits only, e.g. 919876543210
+  email: "sales@Technofy.com",
+  phone: "+917798944106", // must match GST certificate
+  whatsappNumber: "+917798944106", // international format, digits only, e.g. 919876543210
   address: "TODO", // must match GST certificate exactly
   gstin: "TODO", // optional display in footer/legal pages
   bookingUrl: "TODO", // Cal.com / Calendly link
