@@ -128,3 +128,22 @@ export type Demo = {
   edges: DemoEdge[];
   steps: DemoStep[];
 };
+
+/* ---------- Legal pages ---------- */
+
+/** Text may contain [label](href) links and [TODO: ...] markers (highlighted on the page). */
+export type LegalBlock = { type: "p"; text: string } | { type: "ul"; items: string[] } | { type: "ol"; items: string[] };
+
+export type LegalSection = { id: string; heading: string; blocks: LegalBlock[] };
+
+export type LegalDoc = {
+  slug: "privacy-policy" | "terms" | "data-deletion";
+  title: string;
+  metaDescription: string;
+  /** Set to the publication date after legal review, e.g. "1 March 2027". */
+  lastUpdated: string;
+  /** false = page shows a "Draft, pending legal review" notice. Set to true only after a lawyer has reviewed it. */
+  reviewed: boolean;
+  intro: string[];
+  sections: LegalSection[];
+};

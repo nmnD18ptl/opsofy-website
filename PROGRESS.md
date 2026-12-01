@@ -60,13 +60,26 @@ Last updated: 2026-12-01
 - Footer gets an Industries column generated from content
 - Verified with Playwright: all 18 pages 200, unknown slugs 404, one H1 + unique title per page, no overflow at 360px / 1440px, no JS errors; form shows "not connected" message without an endpoint
 
+### Step 6: Legal pages ✅ (templates, NOT yet legally reviewed)
+- `/privacy-policy`, `/terms`, `/data-deletion`; content in `content/legal/*.ts`, each file starts with a `TODO: legal review` comment
+- Privacy Policy covers: who we are (Data Fiduciary / controller), data collected (form, WhatsApp, booking, technical, analytics with consent), purposes + legal basis, WhatsApp / Meta use and opt-out, cookies & consent, service providers, international transfers, retention, security, DPDP + GDPR rights, Grievance Officer, children, changes, contact
+- Terms cover: website use, demos are illustrations, no contract until a written proposal is accepted (proposal prevails), code ownership after full payment (marked for lawyer), third-party services, IP, liability, indemnity, governing law India
+- Data Deletion Instructions (for Meta App Review): request by email / WhatsApp / contact form, verification, timeline, what is deleted vs. legally retained, WhatsApp/Meta specifics
+- Contact values come from `site.ts`; missing ones and business decisions render as highlighted `[TODO: …]` markers
+- Each page shows "Draft, pending legal review" until `reviewed: true` is set in its content file
+- `LegalPage` layout: sticky table of contents, anchor sections, inline `[label](href)` links
+- Verified with Playwright: all pages 200, no 4xx resources left anywhere, no overflow at 360px
+
 ## Next
-- Step 6: Legal pages: privacy policy, terms, data deletion (templates, `TODO: legal review`)
+- Step 7: Quality: sitemap.xml, robots.txt, OG images, image/link check script, Playwright smoke tests, Lighthouse
 
 ## Upcoming
 7. Quality: sitemap, robots, OG images, image/link check script, Playwright smoke tests, Lighthouse
 
 ## Open TODOs: real content needed (do not invent)
+- [ ] **Legal review by a lawyer** of privacy policy, terms and data deletion, then set `reviewed: true` and `lastUpdated` in each `content/legal/*.ts`
+- [ ] Legal decisions: retention periods, response time for rights/deletion requests (suggested 30 days), Grievance Officer name, court jurisdiction city, liability wording, code-ownership wording
+- [ ] Service providers to name in the privacy policy: hosting, form service, booking tool, email provider
 - [ ] Final brand name (trademark check), then update `site.brandName`
 - [ ] Tagline
 - [ ] Domain
@@ -90,7 +103,6 @@ Last updated: 2026-12-01
 - [ ] Brand colours/fonts are placeholders chosen for a trustworthy B2B look; confirm or replace
 
 ## Notes
-- Footer legal links (privacy policy, terms, data deletion) 404 until step 6.
 - Cookie banner + analytics logic is build/lint verified but not yet browser-tested with real IDs (covered by Playwright in step 7).
 - Playwright Chromium is installed locally (`npx playwright install chromium`), used for screenshots now and smoke tests in step 7.
 - Demo diagrams use custom SVG instead of React Flow (`@xyflow/react`): lighter bundle for scripted, non-editable demos. `@xyflow/react` is installed but unused.
